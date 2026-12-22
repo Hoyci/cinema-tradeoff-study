@@ -59,8 +59,6 @@ public class Showtime : Entity
             throw new BusinessRuleException("Movie is not active.");
         if (room.Status != RoomStatus.Active)
             throw new BusinessRuleException("Room is not active.");
-        if (room.Seats.Count == 0)
-            throw new BusinessRuleException("Room has no seats configured.");
 
         return new Showtime
         {

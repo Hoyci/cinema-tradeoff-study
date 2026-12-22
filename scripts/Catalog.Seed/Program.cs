@@ -55,6 +55,7 @@ try
 
     var theater = Theater.Create("Cinema Central", "Brasília, DF");
     var rooms = RoomFactory.Create(theater.Id, roomCount);
+    var seats = SeatFactory.Create(rooms);
     var showtimes = ShowtimeFactory.Create(
         movies.Take(oldMovieCount).ToList(),
         movies.Skip(oldMovieCount).ToList(),
@@ -65,12 +66,12 @@ try
 
     if (options.DryRun)
     {
-        Console.WriteLine($"Dry-run: {movies.Count} filmes, {rooms.Count} salas, {showtimes.Count} sessões. Nada foi gravado.");
+        Console.WriteLine($"Dry-run: {movies.Count} filmes, {rooms.Count} salas, {seats.Count} assentos, {showtimes.Count} sessões. Nada foi gravado.");
     }
     else
     {
-        await store.SaveAsync(theater, movies, rooms, showtimes, cancellation.Token);
-        Console.WriteLine($"Seed concluído: {movies.Count} filmes, {rooms.Count} salas, {showtimes.Count} sessões.");
+        await store.SaveAsync(theater, movies, rooms, showtimes, seats, cancellation.Token);
+        Console.WriteLine($"Seed concluído: {movies.Count} filmes, {rooms.Count} salas, {seats.Count} assentos, {showtimes.Count} sessões.");
     }
 
     return 0;
