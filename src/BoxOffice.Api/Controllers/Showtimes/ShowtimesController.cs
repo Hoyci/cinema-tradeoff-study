@@ -18,7 +18,7 @@ public sealed class ShowtimesController(IShowtimeService showtimeService) : Cont
     [HttpGet]
     public async Task<IActionResult> GetShowtimesByMovieIdAsync(
         [FromQuery] Guid movieId,
-        [FromQuery] DateTime date,
+        [FromQuery] DateOnly date,
         CancellationToken cancellationToken)
     {
         var showtimes = await showtimeService.GetShowtimesByMovieIdAsync(movieId, date, cancellationToken);

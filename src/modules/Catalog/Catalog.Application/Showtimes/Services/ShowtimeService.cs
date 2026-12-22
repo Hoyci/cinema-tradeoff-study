@@ -12,19 +12,22 @@ namespace Catalog.Application.Showtimes.Services;
 public sealed class ShowtimeService(
     IShowtimeRepository showtimeRepository,
     IMovieRepository movieRepository,
-    IRoomRepository roomRepository) : IShowtimeService
+    IRoomRepository roomRepository,
+    TimeProvider timeProvider) : IShowtimeService
 {
-    public async Task<Showtime?> GetShowtimeByIdAsync(Guid showtimeId, CancellationToken cancellationToken)
+    public async Task<ShowtimeResponseDTO?> GetShowtimeByIdAsync(Guid showtimeId, CancellationToken cancellationToken)
     {
-        return await showtimeRepository.GetByIdAsync(showtimeId, cancellationToken);
+        var showtime = await showtimeRepository.GetByIdAsync(showtimeId, cancellationToken);
+        return showtime is null ? null : ShowtimeResponseDTO.From(showtime);
     }
 
-    public async Task<List<Showtime>> GetShowtimesByMovieIdAsync(Guid movieId, DateTime date, CancellationToken cancellationToken)
+    public async Task<List<ShowtimeResponseDTO>> GetShowtimesByMovieIdAsync(Guid movieId, DateOnly date, CancellationToken cancellationToken)
     {
-        return await showtimeRepository.GetByMovieIdAsync(movieId, date, cancellationToken);
+        var showtimes = await showtimeRepository.GetByMovieIdAsync(movieId, date, cancellationToken);
+        return showtimes.Select(ShowtimeResponseDTO.From).ToList();
     }
 
-    public async Task<Showtime> CreateShowtimeAsync(CreateShowtimeDTO dto, CancellationToken cancellationToken)
+    public async Task<ShowtimeResponseDTO> CreateShowtimeAsync(CreateShowtimeDTO dto, CancellationToken cancellationToken)
     {
         var movie = await movieRepository.GetMovieByIdAsync(dto.MovieId, cancellationToken)
             ?? throw new NotFoundException(nameof(Movie), dto.MovieId);
@@ -37,9 +40,11 @@ public sealed class ShowtimeService(
             dto.StartsAt,
             dto.Format,
             dto.Language,
-            new Money(dto.BasePriceAmount, dto.Currency));
+            new Money(dto.BasePriceAmount, dto.Currency),
+            timeProvider);
 
-        return await showtimeRepository.CreateAsync(showtime, cancellationToken);
+        await showtimeRepository.CreateAsync(showtime, cancellationToken);
+        return ShowtimeResponseDTO.From(showtime);
     }
 
     public async Task CancelShowtimeAsync(Guid showtimeId, CancellationToken cancellationToken)

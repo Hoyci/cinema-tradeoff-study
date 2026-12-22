@@ -4,5 +4,5 @@ namespace Inventory.Application.Seats.Interfaces;
 
 public interface ISeatService
 {
-    Task<CreatedSeatsResponseDTO> CreateManyAsync(CreateSeatsRequestDTO dto, CancellationToken cancellationToken);
+    Task<CreateSeatsResponseDTO> CreateManyAsync(CreateSeatsRequestDTO dto, CancellationToken cancellationToken);
 }

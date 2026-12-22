@@ -10,12 +10,12 @@ internal sealed class SeatConfiguration : IEntityTypeConfiguration<Seat>
 
     public void Configure(EntityTypeBuilder<Seat> builder)
     {
-        builder.ToTable("Seats");
+        builder.ToTable("seats");
         builder.HasKey(x => x.Id);
         builder.Property(x => x.RoomId).IsRequired();
         builder.Property(x => x.Row).IsRequired();
         builder.Property(x => x.Number).IsRequired();
-        builder.Property(x => x.Type).IsRequired();
+        builder.Property(x => x.Type).HasConversion<string>().IsRequired().HasMaxLength(30);
         builder.HasIndex(x => new { x.RoomId, x.Row, x.Number })
             .IsUnique()
             .HasFilter("\"DateDeleted\" IS NULL")
