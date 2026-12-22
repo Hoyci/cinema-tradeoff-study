@@ -16,7 +16,7 @@ Starting as a Modular Monolith and evolving into Microservices.
 
 ## Architecture
 
-All modules run in a single process, started by `src/Bilheteria.Api`. It holds the controllers, the startup code and the configuration. Everything else stays in the modules, in `src/modules/<Module>`:
+All modules run in a single process, started by `src/BoxOffice.Api`. It holds the controllers, the startup code and the configuration. Everything else stays in the modules, in `src/modules/<Module>`:
 
 | Project | Responsibility | References |
 |---|---|---|
@@ -28,7 +28,7 @@ All modules run in a single process, started by `src/Bilheteria.Api`. It holds t
 Run the API with:
 
 ```powershell
-dotnet run --project src/Bilheteria.Api
+dotnet run --project src/BoxOffice.Api
 ```
 
 ### Communication between modules
@@ -70,20 +70,20 @@ The template in `templates/modules` generates the `Application`, `Domain` and `I
 4. Reference the module from the API:
 
    ```powershell
-   dotnet add src/Bilheteria.Api reference src/modules/Orders/Orders.Infrastructure
+   dotnet add src/BoxOffice.Api reference src/modules/Orders/Orders.Infrastructure
    ```
 
-5. Register it in `src/Bilheteria.Api/Program.cs`, with `using Orders.Infrastructure;` at the top:
+5. Register it in `src/BoxOffice.Api/Program.cs`, with `using Orders.Infrastructure;` at the top:
 
    ```csharp
    builder.Services.AddOrdersModule(builder.Configuration);
    ```
 
-6. Add an `Orders` connection string to `src/Bilheteria.Api/appsettings.json`.
+6. Add an `Orders` connection string to `src/BoxOffice.Api/appsettings.json`.
 
 7. After adding the first entity, create the first migration. See [Database migrations](#database-migrations).
 
-Controllers go in `src/Bilheteria.Api/Controllers`. Each module gets its own database schema, named after the module in lowercase.
+Controllers go in `src/BoxOffice.Api/Controllers`. Each module gets its own database schema, named after the module in lowercase.
 
 The projects inside `templates/modules` do not build in place, because their references only resolve once generated under `src/modules`. Do not add them to the solution.
 
@@ -94,7 +94,7 @@ Each module has its own `DbContext`, schema and migration history. Migrations li
 The examples use the `Catalog` module. For another module, replace `Catalog` in the path and in the context name:
 
 - `-p` is the project that contains the `DbContext` and the migrations (`Infrastructure`).
-- `-s` is the startup project, which provides the connection string. It is always `src/Bilheteria.Api`.
+- `-s` is the startup project, which provides the connection string. It is always `src/BoxOffice.Api`.
 - `--context` picks the `DbContext`, because the API registers one per module.
 
 Run the commands from the repository root. Install the EF Core tool first (once per clone):
@@ -110,7 +110,7 @@ dotnet tool restore
 2. Create the migration, with a name that describes the change:
 
    ```powershell
-   dotnet ef migrations add AddMovieTrailerUrl -p src/modules/Catalog/Catalog.Infrastructure -s src/Bilheteria.Api --context CatalogDbContext -o Persistence/Migrations
+   dotnet ef migrations add AddMovieTrailerUrl -p src/modules/Catalog/Catalog.Infrastructure -s src/BoxOffice.Api --context CatalogDbContext -o Persistence/Migrations
    ```
 
 3. Review the generated file, especially if the command warns about possible data loss.
@@ -118,10 +118,10 @@ dotnet tool restore
 4. With PostgreSQL running, apply it:
 
    ```powershell
-   dotnet ef database update -p src/modules/Catalog/Catalog.Infrastructure -s src/Bilheteria.Api --context CatalogDbContext
+   dotnet ef database update -p src/modules/Catalog/Catalog.Infrastructure -s src/BoxOffice.Api --context CatalogDbContext
    ```
 
-   The API does not apply migrations on startup. This command uses the module's connection string in `src/Bilheteria.Api/appsettings.json`; add `--connection "<connection string>"` to target another database.
+   The API does not apply migrations on startup. This command uses the module's connection string in `src/BoxOffice.Api/appsettings.json`; add `--connection "<connection string>"` to target another database.
 
 5. Commit the migration, its `.Designer.cs` file and the updated `ModelSnapshot`. Do not edit the last two by hand: EF Core uses the snapshot to work out the next migration.
 
@@ -130,19 +130,19 @@ dotnet tool restore
 List the migrations and see which ones are pending:
 
 ```powershell
-dotnet ef migrations list -p src/modules/Catalog/Catalog.Infrastructure -s src/Bilheteria.Api --context CatalogDbContext
+dotnet ef migrations list -p src/modules/Catalog/Catalog.Infrastructure -s src/BoxOffice.Api --context CatalogDbContext
 ```
 
 Remove the last migration, if it has not been applied yet (the database must be running):
 
 ```powershell
-dotnet ef migrations remove -p src/modules/Catalog/Catalog.Infrastructure -s src/Bilheteria.Api --context CatalogDbContext
+dotnet ef migrations remove -p src/modules/Catalog/Catalog.Infrastructure -s src/BoxOffice.Api --context CatalogDbContext
 ```
 
 If it has already been applied to your local database, first go back to the previous migration by name, then remove it. Reverting can delete data, such as the contents of a column the migration added:
 
 ```powershell
-dotnet ef database update AddShowtimeNoOverlap -p src/modules/Catalog/Catalog.Infrastructure -s src/Bilheteria.Api --context CatalogDbContext
+dotnet ef database update AddShowtimeNoOverlap -p src/modules/Catalog/Catalog.Infrastructure -s src/BoxOffice.Api --context CatalogDbContext
 ```
 
 Once a migration has been shared or applied to other databases, do not remove it. Create a new migration that reverts the change.

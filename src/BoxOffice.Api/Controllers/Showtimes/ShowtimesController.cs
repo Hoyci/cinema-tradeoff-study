@@ -2,7 +2,7 @@ using Catalog.Application.Showtimes.DTOs;
 using Catalog.Application.Showtimes.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Bilheteria.Api.Controllers.Showtimes;
+namespace BoxOffice.Api.Controllers.Showtimes;
 
 [ApiController]
 [Route("api/showtimes")]

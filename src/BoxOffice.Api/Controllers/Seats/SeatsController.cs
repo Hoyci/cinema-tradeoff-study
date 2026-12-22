@@ -2,7 +2,7 @@ using Inventory.Application.Seats.DTOs;
 using Inventory.Application.Seats.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Bilheteria.Api.Controllers.Seats;
+namespace BoxOffice.Api.Controllers.Seats;
 
 [ApiController]
 [Route("/api/seats")]

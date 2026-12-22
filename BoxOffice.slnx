@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/Bilheteria.Api/Bilheteria.Api.csproj" />
+    <Project Path="src/BoxOffice.Api/BoxOffice.Api.csproj" />
   </Folder>
   <Folder Name="/src/modules/" />
   <Folder Name="/src/modules/Catalog/">

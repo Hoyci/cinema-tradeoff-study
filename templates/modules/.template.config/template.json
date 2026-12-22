@@ -19,7 +19,7 @@
       "actionId": "AC1156F7-BB77-4DB8-B28F-24EEBCCA1E5C",
       "manualInstructions": [
         {
-          "text": "Na raiz do repositório, rode no PowerShell, trocando NOME_DO_MODULO pelo nome usado em -n: dotnet sln add --include-references false (Get-ChildItem src/modules/NOME_DO_MODULO -Recurse -Filter *.csproj).FullName. Depois, registre o módulo em src/Bilheteria.Api, como explica o README."
+          "text": "Na raiz do repositório, rode no PowerShell, trocando NOME_DO_MODULO pelo nome usado em -n: dotnet sln add --include-references false (Get-ChildItem src/modules/NOME_DO_MODULO -Recurse -Filter *.csproj).FullName. Depois, registre o módulo em src/BoxOffice.Api, como explica o README."
         }
       ],
       "continueOnError": true
