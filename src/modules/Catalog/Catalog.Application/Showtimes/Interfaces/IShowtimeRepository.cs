@@ -4,8 +4,8 @@ namespace Catalog.Application.Showtimes.Interfaces;
 
 public interface IShowtimeRepository
 {
-    Task<Showtime?> GetShowtimeByIdAsync(Guid id, CancellationToken cancellationToken);
-    Task<List<Showtime>> GetShowtimesByMovieIdAsync(Guid movieId, DateTime date, CancellationToken cancellationToken);
-    Task<Showtime> CreateShowtimeAsync(Showtime showtime, CancellationToken cancellationToken);
-    Task CancelShowtimeAsync(Showtime showtime, CancellationToken cancellationToken);
+    Task<Showtime?> GetByIdAsync(Guid id, CancellationToken cancellationToken);
+    Task<List<Showtime>> GetByMovieIdAsync(Guid movieId, DateTime date, CancellationToken cancellationToken);
+    Task<Showtime> CreateAsync(Showtime showtime, CancellationToken cancellationToken);
+    Task CancelAsync(Showtime showtime, CancellationToken cancellationToken);
 }

@@ -7,11 +7,11 @@
     <Project Path="src/modules/Catalog/Catalog.Domain/Catalog.Domain.csproj" />
     <Project Path="src/modules/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
-  <Folder Name="/src/modules/Inventory/" />
-  <Folder Name="/src/modules/Inventory/Inventory.Domain/" />
-  <Folder Name="/src/modules/Inventory/Inventory.Infrastructure/" />
   <Folder Name="/src/modules/Shared/">
     <Project Path="src/modules/Shared/Shared.Domain/Shared.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Itens de Solucao/">
+    <File Path="README.md" />
   </Folder>
   <Folder Name="/scripts/">
     <Project Path="scripts/Catalog.Seed/Catalog.Seed.csproj" />

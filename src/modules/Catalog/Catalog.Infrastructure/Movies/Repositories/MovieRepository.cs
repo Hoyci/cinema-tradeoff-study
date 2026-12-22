@@ -1,11 +1,11 @@
 using Catalog.Application.Movies.Interfaces;
 using Catalog.Domain.Movies;
-using Catalog.Infrastructure.Movies.Persistence;
+using Catalog.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Infrastructure.Movies.Repositories;
 
-public sealed class MovieRepository(MovieDbContext dbContext) : IMovieRepository
+public sealed class MovieRepository(CatalogDbContext dbContext) : IMovieRepository
 {
     public async Task<List<Movie>> GetMoviesAsync(CancellationToken cancellationToken)
     {

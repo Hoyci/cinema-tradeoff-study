@@ -1,4 +1,5 @@
 using Catalog.Application.Showtimes.DTOs;
+using Catalog.Application.Showtimes.Exceptions;
 using Catalog.Application.Showtimes.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -28,8 +29,15 @@ public sealed class ShowtimesController(IShowtimeService showtimeService) : Cont
     [HttpPost]
     public async Task<IActionResult> CreateShowtimeAsync([FromBody] CreateShowtimeDTO dto, CancellationToken cancellationToken)
     {
-        var showtime = await showtimeService.CreateShowtimeAsync(dto, cancellationToken);
-        return CreatedAtAction(nameof(GetShowtimeByIdAsync), new { id = showtime.Id }, showtime);
+        try
+        {
+            var showtime = await showtimeService.CreateShowtimeAsync(dto, cancellationToken);
+            return CreatedAtAction(nameof(GetShowtimeByIdAsync), new { id = showtime.Id }, showtime);
+        }
+        catch (ShowtimeOverlapException exception)
+        {
+            return Problem(detail: exception.Message, statusCode: StatusCodes.Status409Conflict);
+        }
     }
 
     [HttpPost("{id:guid}/cancel")]

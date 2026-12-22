@@ -6,13 +6,10 @@ using Catalog.Application.Showtimes.Interfaces;
 using Catalog.Application.Showtimes.Services;
 using Catalog.Application.Theaters.Interfaces;
 using Catalog.Application.Theaters.Services;
-using Catalog.Infrastructure.Movies.Persistence;
 using Catalog.Infrastructure.Movies.Repositories;
-using Catalog.Infrastructure.Rooms.Persistence;
+using Catalog.Infrastructure.Persistence;
 using Catalog.Infrastructure.Rooms.Repositories;
-using Catalog.Infrastructure.Showtimes.Persistence;
 using Catalog.Infrastructure.Showtimes.Repositories;
-using Catalog.Infrastructure.Theaters.Persistence;
 using Catalog.Infrastructure.Theaters.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -28,11 +25,7 @@ public static class DependencyInjection
         if (string.IsNullOrWhiteSpace(connectionString))
             throw new InvalidOperationException("Connection string 'Catalog' not found.");
 
-        services.AddDbContext<MovieDbContext>(options => options.UseNpgsql(connectionString));
-        services.AddDbContext<TheaterDbContext>(options => options.UseNpgsql(connectionString));
-        services.AddDbContext<RoomDbContext>(options => options.UseNpgsql(connectionString));
-        services.AddDbContext<ShowtimeDbContext>(options => options.UseNpgsql(connectionString));
-        services.AddDbContext<ShowtimeSeatDbContext>(options => options.UseNpgsql(connectionString));
+        services.AddDbContext<CatalogDbContext>(options => options.UseCatalogDatabase(connectionString));
 
         services.AddScoped<IMovieService, MovieService>();
         services.AddScoped<IMovieRepository, MovieRepository>();
@@ -45,7 +38,6 @@ public static class DependencyInjection
 
         services.AddScoped<IShowtimeService, ShowtimeService>();
         services.AddScoped<IShowtimeRepository, ShowtimeRepository>();
-        services.AddScoped<IShowtimeSeatRepository, ShowtimeSeatRepository>();
 
         return services;
     }
