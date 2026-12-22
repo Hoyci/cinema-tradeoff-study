@@ -1,3 +1,4 @@
+using Shared.Domain.Exceptions;
 using Shared.Domain.Models;
 
 namespace Catalog.Domain.Movies;
@@ -41,9 +42,9 @@ public class Movie : Entity
         AgeRating ageRating)
     {
         if (string.IsNullOrWhiteSpace(title))
-            throw new ArgumentException("Title is required.", nameof(title));
+            throw new InvalidInputException("Title is required.", nameof(title));
         if (durationMinutes <= 0)
-            throw new ArgumentOutOfRangeException(nameof(durationMinutes));
+            throw new InvalidInputException("Duration must be greater than zero.", nameof(durationMinutes));
 
         return new Movie
         {
@@ -70,7 +71,7 @@ public class Movie : Entity
         if (title is not null)
         {
             if (string.IsNullOrWhiteSpace(title))
-                throw new ArgumentException("Title is required.", nameof(title));
+                throw new InvalidInputException("Title is required.", nameof(title));
 
             Title = title.Trim();
         }
@@ -84,7 +85,7 @@ public class Movie : Entity
         if (durationMinutes is not null)
         {
             if (durationMinutes.Value <= 0)
-                throw new ArgumentOutOfRangeException(nameof(durationMinutes));
+                throw new InvalidInputException("Duration must be greater than zero.", nameof(durationMinutes));
 
             DurationMinutes = durationMinutes.Value;
         }

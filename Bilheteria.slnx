@@ -8,6 +8,7 @@
     <Project Path="src/modules/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/modules/Shared/">
+    <Project Path="src/modules/Shared/Shared.Api/Shared.Api.csproj" />
     <Project Path="src/modules/Shared/Shared.Domain/Shared.Domain.csproj" />
   </Folder>
   <Folder Name="/Itens de Solucao/">

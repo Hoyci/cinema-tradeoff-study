@@ -1,3 +1,5 @@
+using Shared.Domain.Exceptions;
+
 namespace Catalog.Domain.Rooms;
 
 public enum RoomType
@@ -37,9 +39,9 @@ public class Room : Shared.Domain.Models.Entity
     public static Room Create(Guid theaterId, string name, RoomType type)
     {
         if (theaterId == Guid.Empty)
-            throw new ArgumentException("Theater is required.", nameof(theaterId));
+            throw new InvalidInputException("Theater is required.", nameof(theaterId));
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Name is required.", nameof(name));
+            throw new InvalidInputException("Name is required.", nameof(name));
 
         return new Room
         {
@@ -56,7 +58,7 @@ public class Room : Shared.Domain.Models.Entity
 
         var seatList = seats.ToList();
         if (seatList.Count == 0)
-            throw new ArgumentException("Room must have at least one seat.", nameof(seats));
+            throw new InvalidInputException("Room must have at least one seat.", nameof(seats));
 
         var duplicates = seatList
             .GroupBy(seat => seat.Code)
@@ -64,7 +66,7 @@ public class Room : Shared.Domain.Models.Entity
             .Select(group => group.Key)
             .ToList();
         if (duplicates.Count > 0)
-            throw new ArgumentException($"Duplicate seats: {string.Join(", ", duplicates)}", nameof(seats));
+            throw new InvalidInputException($"Duplicate seats: {string.Join(", ", duplicates)}", nameof(seats));
 
         Seats.Clear();
         Seats.AddRange(seatList);
@@ -84,9 +86,9 @@ public class RoomSeat
     public RoomSeat(string row, int number, SeatType type)
     {
         if (string.IsNullOrWhiteSpace(row))
-            throw new ArgumentException("Row is required.", nameof(row));
+            throw new InvalidInputException("Row is required.", nameof(row));
         if (number <= 0)
-            throw new ArgumentOutOfRangeException(nameof(number));
+            throw new InvalidInputException("Seat number must be greater than zero.", nameof(number));
 
         Row = row.Trim().ToUpperInvariant();
         Number = number;

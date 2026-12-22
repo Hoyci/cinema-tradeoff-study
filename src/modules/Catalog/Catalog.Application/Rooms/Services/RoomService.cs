@@ -2,6 +2,8 @@ using Catalog.Application.Rooms.DTOs;
 using Catalog.Application.Rooms.Interfaces;
 using Catalog.Application.Theaters.Interfaces;
 using Catalog.Domain.Rooms;
+using Catalog.Domain.Theaters;
+using Shared.Domain.Exceptions;
 
 namespace Catalog.Application.Rooms.Services;
 
@@ -17,7 +19,7 @@ public sealed class RoomService(
     public async Task<Room> CreateRoomAsync(CreateRoomDTO roomDto, CancellationToken cancellationToken)
     {
         var theater = await theaterRepository.GetTheaterByIdAsync(roomDto.TheaterId, cancellationToken)
-            ?? throw new InvalidOperationException("Theater not found.");
+            ?? throw new NotFoundException(nameof(Theater), roomDto.TheaterId);
 
         var room = Room.Create(theater.Id, roomDto.Name, roomDto.Type);
         return await repository.CreateRoomAsync(room, cancellationToken);
@@ -26,7 +28,7 @@ public sealed class RoomService(
     public async Task ConfigureSeatsAsync(Guid roomId, ConfigureSeatsDTO dto, CancellationToken cancellationToken)
     {
         var room = await repository.GetRoomByIdAsync(roomId, cancellationToken)
-            ?? throw new InvalidOperationException("Room not found.");
+            ?? throw new NotFoundException(nameof(Room), roomId);
 
         room.ConfigureSeats(dto.Seats.Select(seat => new RoomSeat(seat.Row, seat.Number, seat.Type)));
         await repository.ConfigureSeatsAsync(room, cancellationToken);
