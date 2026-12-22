@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "cinema-tradeoff-study",
+  "classifications": [
+    "Module"
+  ],
+  "identity": "cinema-tradeoff-study.Module",
+  "name": "cinema-tradeoff-study Module",
+  "shortName": "cinema-tradeoff-study-module",
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "sourceName": "ModuleName",
+  "preferNameDirectory": true,
+  "symbols": {
+    "httpsPort": {
+      "type": "generated",
+      "generator": "port",
+      "replaces": "HTTPS_PORT"
+    },
+    "httpPort": {
+      "type": "generated",
+      "generator": "port",
+      "replaces": "HTTP_PORT"
+    }
+  },
+  "postActions": [
+    {
+      "description": "Adicionar os projetos do módulo à solução.",
+      "actionId": "AC1156F7-BB77-4DB8-B28F-24EEBCCA1E5C",
+      "manualInstructions": [
+        {
+          "text": "Na raiz do repositório, rode no PowerShell, trocando NOME_DO_MODULO pelo nome usado em -n: dotnet sln add --include-references false (Get-ChildItem src/modules/NOME_DO_MODULO -Recurse -Filter *.csproj).FullName"
+        }
+      ],
+      "continueOnError": true
+    }
+  ]
+}
