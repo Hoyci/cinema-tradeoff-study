@@ -206,43 +206,6 @@ namespace Catalog.Infrastructure.Persistence.Migrations
                         .HasForeignKey("TheaterId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.OwnsMany("Catalog.Domain.Rooms.RoomSeat", "Seats", b1 =>
-                        {
-                            b1.Property<int>("Id")
-                                .ValueGeneratedOnAdd()
-                                .HasColumnType("integer");
-
-                            NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b1.Property<int>("Id"));
-
-                            b1.Property<int>("Number")
-                                .HasColumnType("integer");
-
-                            b1.Property<Guid>("RoomId")
-                                .HasColumnType("uuid");
-
-                            b1.Property<string>("Row")
-                                .IsRequired()
-                                .HasMaxLength(10)
-                                .HasColumnType("character varying(10)");
-
-                            b1.Property<string>("Type")
-                                .IsRequired()
-                                .HasMaxLength(30)
-                                .HasColumnType("character varying(30)");
-
-                            b1.HasKey("Id");
-
-                            b1.HasIndex("RoomId", "Row", "Number")
-                                .IsUnique();
-
-                            b1.ToTable("room_seats", "catalog");
-
-                            b1.WithOwner()
-                                .HasForeignKey("RoomId");
-                        });
-
-                    b.Navigation("Seats");
                 });
 
             modelBuilder.Entity("Catalog.Domain.Showtimes.Showtime", b =>

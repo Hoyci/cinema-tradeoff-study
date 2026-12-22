@@ -1,4 +1,5 @@
-﻿using Catalog.Application.Movies.Interfaces;
+﻿using Catalog.Application;
+using Catalog.Application.Movies.Interfaces;
 using Catalog.Application.Movies.Services;
 using Catalog.Application.Rooms.Interfaces;
 using Catalog.Application.Rooms.Services;
@@ -6,6 +7,7 @@ using Catalog.Application.Showtimes.Interfaces;
 using Catalog.Application.Showtimes.Services;
 using Catalog.Application.Theaters.Interfaces;
 using Catalog.Application.Theaters.Services;
+using Catalog.Contracts;
 using Catalog.Infrastructure.Movies.Repositories;
 using Catalog.Infrastructure.Persistence;
 using Catalog.Infrastructure.Rooms.Repositories;
@@ -19,7 +21,7 @@ namespace Catalog.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddCatalogModule(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("Catalog");
         if (string.IsNullOrWhiteSpace(connectionString))
@@ -38,6 +40,8 @@ public static class DependencyInjection
 
         services.AddScoped<IShowtimeService, ShowtimeService>();
         services.AddScoped<IShowtimeRepository, ShowtimeRepository>();
+
+        services.AddScoped<ICatalogModule, CatalogModule>();
 
         return services;
     }

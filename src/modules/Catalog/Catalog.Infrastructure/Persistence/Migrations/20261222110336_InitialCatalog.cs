@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
@@ -82,30 +81,6 @@ namespace Catalog.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "room_seats",
-                schema: "catalog",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "integer", nullable: false)
-                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
-                    Row = table.Column<string>(type: "character varying(10)", maxLength: 10, nullable: false),
-                    Number = table.Column<int>(type: "integer", nullable: false),
-                    Type = table.Column<string>(type: "character varying(30)", maxLength: 30, nullable: false),
-                    RoomId = table.Column<Guid>(type: "uuid", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_room_seats", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_room_seats_rooms_RoomId",
-                        column: x => x.RoomId,
-                        principalSchema: "catalog",
-                        principalTable: "rooms",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "showtimes",
                 schema: "catalog",
                 columns: table => new
@@ -144,13 +119,6 @@ namespace Catalog.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_room_seats_RoomId_Row_Number",
-                schema: "catalog",
-                table: "room_seats",
-                columns: new[] { "RoomId", "Row", "Number" },
-                unique: true);
-
-            migrationBuilder.CreateIndex(
                 name: "IX_rooms_TheaterId",
                 schema: "catalog",
                 table: "rooms",
@@ -172,10 +140,6 @@ namespace Catalog.Infrastructure.Persistence.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
-            migrationBuilder.DropTable(
-                name: "room_seats",
-                schema: "catalog");
-
             migrationBuilder.DropTable(
                 name: "showtimes",
                 schema: "catalog");

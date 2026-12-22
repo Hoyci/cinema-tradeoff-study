@@ -10,7 +10,6 @@ public sealed class RoomRepository(CatalogDbContext dbContext) : IRoomRepository
     public async Task<Room?> GetRoomByIdAsync(Guid id, CancellationToken cancellationToken)
     {
         return await dbContext.Rooms
-            .Include(room => room.Seats)
             .FirstOrDefaultAsync(room => room.Id == id && room.DateDeleted == null, cancellationToken);
     }
 
@@ -19,10 +18,5 @@ public sealed class RoomRepository(CatalogDbContext dbContext) : IRoomRepository
         dbContext.Rooms.Add(room);
         await dbContext.SaveChangesAsync(cancellationToken);
         return room;
-    }
-
-    public async Task ConfigureSeatsAsync(Room room, CancellationToken cancellationToken)
-    {
-        await dbContext.SaveChangesAsync(cancellationToken);
     }
 }

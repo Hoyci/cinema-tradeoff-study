@@ -3,6 +3,8 @@ using Catalog.Domain.Rooms;
 using Catalog.Domain.Showtimes;
 using Catalog.Domain.Theaters;
 using Catalog.Infrastructure.Persistence;
+using Inventory.Domain.Seats;
+using Inventory.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Seed;
@@ -10,8 +12,8 @@ namespace Catalog.Seed;
 public sealed class SeedStore(string connectionString)
 {
     private const string DeleteSql = """
+        DELETE FROM inventory."Seats";
         DELETE FROM catalog.showtimes;
-        DELETE FROM catalog.room_seats;
         DELETE FROM catalog.rooms;
         DELETE FROM catalog.theaters;
         DELETE FROM catalog.movies;
@@ -21,6 +23,9 @@ public sealed class SeedStore(string connectionString)
     {
         await using var db = CreateDbContext();
         await db.Database.MigrateAsync(cancellationToken);
+
+        await using var inventoryDb = CreateInventoryDbContext();
+        await inventoryDb.Database.MigrateAsync(cancellationToken);
     }
 
     public async Task ResetAsync(bool force, CancellationToken cancellationToken)
@@ -39,6 +44,7 @@ public sealed class SeedStore(string connectionString)
         IReadOnlyList<Movie> movies,
         IReadOnlyList<Room> rooms,
         IReadOnlyList<Showtime> showtimes,
+        IReadOnlyList<Seat> seats,
         CancellationToken cancellationToken)
     {
         await using var db = CreateDbContext();
@@ -49,6 +55,10 @@ public sealed class SeedStore(string connectionString)
         db.Showtimes.AddRange(showtimes);
 
         await db.SaveChangesAsync(cancellationToken);
+
+        await using var inventoryDb = CreateInventoryDbContext();
+        inventoryDb.Seats.AddRange(seats);
+        await inventoryDb.SaveChangesAsync(cancellationToken);
     }
 
     private CatalogDbContext CreateDbContext()
@@ -56,5 +66,12 @@ public sealed class SeedStore(string connectionString)
         var options = new DbContextOptionsBuilder<CatalogDbContext>();
         options.UseCatalogDatabase(connectionString);
         return new CatalogDbContext(options.Options);
+    }
+
+    private InventoryDbContext CreateInventoryDbContext()
+    {
+        var options = new DbContextOptionsBuilder<InventoryDbContext>();
+        options.UseInventoryDatabase(connectionString);
+        return new InventoryDbContext(options.Options);
     }
 }

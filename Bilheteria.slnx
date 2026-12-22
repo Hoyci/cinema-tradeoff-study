@@ -1,11 +1,18 @@
 <Solution>
-  <Folder Name="/src/" />
+  <Folder Name="/src/">
+    <Project Path="src/Bilheteria.Api/Bilheteria.Api.csproj" />
+  </Folder>
   <Folder Name="/src/modules/" />
   <Folder Name="/src/modules/Catalog/">
-    <Project Path="src/modules/Catalog/Catalog.Api/Catalog.Api.csproj" />
     <Project Path="src/modules/Catalog/Catalog.Application/Catalog.Application.csproj" />
+    <Project Path="src/modules/Catalog/Catalog.Contracts/Catalog.Contracts.csproj" />
     <Project Path="src/modules/Catalog/Catalog.Domain/Catalog.Domain.csproj" />
     <Project Path="src/modules/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/modules/Inventory/">
+    <Project Path="src/modules/Inventory/Inventory.Application/Inventory.Application.csproj" />
+    <Project Path="src/modules/Inventory/Inventory.Domain/Inventory.Domain.csproj" />
+    <Project Path="src/modules/Inventory/Inventory.Infrastructure/Inventory.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/modules/Shared/">
     <Project Path="src/modules/Shared/Shared.Api/Shared.Api.csproj" />

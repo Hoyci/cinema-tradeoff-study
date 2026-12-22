@@ -24,13 +24,4 @@ public sealed class RoomService(
         var room = Room.Create(theater.Id, roomDto.Name, roomDto.Type);
         return await repository.CreateRoomAsync(room, cancellationToken);
     }
-
-    public async Task ConfigureSeatsAsync(Guid roomId, ConfigureSeatsDTO dto, CancellationToken cancellationToken)
-    {
-        var room = await repository.GetRoomByIdAsync(roomId, cancellationToken)
-            ?? throw new NotFoundException(nameof(Room), roomId);
-
-        room.ConfigureSeats(dto.Seats.Select(seat => new RoomSeat(seat.Row, seat.Number, seat.Type)));
-        await repository.ConfigureSeatsAsync(room, cancellationToken);
-    }
 }
