@@ -10,7 +10,8 @@ builder.Services.Configure<HostOptions>(options =>
     options.ShutdownTimeout = TimeSpan.FromSeconds(seconds);
 });
 
-builder.Services.AddControllers()
+// Mantém o sufixo Async no nome das actions, para CreatedAtAction(nameof(...Async)) achar a rota.
+builder.Services.AddControllers(options => options.SuppressAsyncSuffixInActionNames = false)
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddHealthChecks();

@@ -38,16 +38,33 @@ public static class ShowtimeFactory
 
         foreach (var movie in oldMovies)
         {
-            showtimes.Add(Build(movie, rooms[random.Next(rooms.Count)], today.AddDays(-random.Next(1, 91)), random));
+            showtimes.Add(BuildWithoutOverlap(showtimes, () =>
+                Build(movie, rooms[random.Next(rooms.Count)], today.AddDays(-random.Next(1, 91)), random)));
         }
 
         for (var index = 0; index < upcomingShowtimeCount; index++)
         {
             var movie = recentMovies[index % recentMovies.Count];
-            showtimes.Add(Build(movie, rooms[random.Next(rooms.Count)], today.AddDays(random.Next(0, 30)), random));
+            showtimes.Add(BuildWithoutOverlap(showtimes, () =>
+                Build(movie, rooms[random.Next(rooms.Count)], today.AddDays(random.Next(0, 30)), random)));
         }
 
         return showtimes;
+    }
+
+    // Sorteia de novo enquanto colidir com outra sessão da mesma sala (constraint no_overlap).
+    private static Showtime BuildWithoutOverlap(IReadOnlyList<Showtime> existing, Func<Showtime> build)
+    {
+        Showtime candidate;
+        do
+        {
+            candidate = build();
+        }
+        while (existing.Any(other => other.RoomId == candidate.RoomId
+            && candidate.StartsAt < other.EndsAt
+            && other.StartsAt < candidate.EndsAt));
+
+        return candidate;
     }
 
     private static Showtime Build(Movie movie, Room room, DateOnly day, Random random)

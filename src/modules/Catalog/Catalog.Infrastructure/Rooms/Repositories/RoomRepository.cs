@@ -1,11 +1,11 @@
 using Catalog.Application.Rooms.Interfaces;
 using Catalog.Domain.Rooms;
-using Catalog.Infrastructure.Rooms.Persistence;
+using Catalog.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Infrastructure.Rooms.Repositories;
 
-public sealed class RoomRepository(RoomDbContext dbContext) : IRoomRepository
+public sealed class RoomRepository(CatalogDbContext dbContext) : IRoomRepository
 {
     public async Task<Room?> GetRoomByIdAsync(Guid id, CancellationToken cancellationToken)
     {

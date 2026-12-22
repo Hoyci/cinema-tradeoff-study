@@ -28,7 +28,7 @@ try
 
         if (options.MigrateOnly)
         {
-            Console.WriteLine("Esquema e colunas de enum migrados.");
+            Console.WriteLine("Migrations aplicadas.");
             return 0;
         }
 

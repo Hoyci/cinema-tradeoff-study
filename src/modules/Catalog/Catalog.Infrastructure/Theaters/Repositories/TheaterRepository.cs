@@ -1,11 +1,11 @@
 using Catalog.Application.Theaters.Interfaces;
 using Catalog.Domain.Theaters;
-using Catalog.Infrastructure.Theaters.Persistence;
+using Catalog.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace Catalog.Infrastructure.Theaters.Repositories;
 
-public sealed class TheaterRepository(TheaterDbContext dbContext) : ITheaterRepository
+public sealed class TheaterRepository(CatalogDbContext dbContext) : ITheaterRepository
 {
     public async Task<List<Theater>> GetTheatersAsync(CancellationToken cancellationToken)
     {
