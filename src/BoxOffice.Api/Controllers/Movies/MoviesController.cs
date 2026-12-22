@@ -2,7 +2,7 @@ using Catalog.Application.Movies.DTOs;
 using Catalog.Application.Movies.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Bilheteria.Api.Controllers.Movies;
+namespace BoxOffice.Api.Controllers.Movies;
 
 [ApiController]
 [Route("api/movies")]
