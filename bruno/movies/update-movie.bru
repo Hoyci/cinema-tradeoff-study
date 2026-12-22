@@ -1,0 +1,28 @@
+meta {
+  name: Update Movie
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/api/movies/{{movieId}}
+  body: json
+  auth: inherit
+}
+
+vars:pre-request {
+  movieId: 00000000-0000-0000-0000-000000000000
+}
+
+body:json {
+  {
+    "id": "{{movieId}}",
+    "title": "Interestelar (Atualizado)",
+    "originalTitle": "Interstellar",
+    "synopsis": "Sinopse atualizada.",
+    "durationMinutes": 169,
+    "genres": ["Sci-Fi", "Drama"],
+    "releaseDate": "2014-11-06",
+    "ageRating": "AGE10"
+  }
+}

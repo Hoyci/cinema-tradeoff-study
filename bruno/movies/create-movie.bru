@@ -1,0 +1,27 @@
+meta {
+  name: Create Movie
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/movies
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Interestelar",
+    "originalTitle": "Interstellar",
+    "synopsis": "Uma equipe viaja através de um buraco de minhoca no espaço.",
+    "durationMinutes": 169,
+    "genres": ["Sci-Fi", "Drama"],
+    "releaseDate": "2014-11-06",
+    "ageRating": "AGE10"
+  }
+}
+
+docs {
+  AgeRating: L | AGE10 | AGE12 | AGE14 | AGE16 | AGE18
+}

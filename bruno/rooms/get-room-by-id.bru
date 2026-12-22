@@ -1,0 +1,15 @@
+meta {
+  name: Get Room By Id
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/rooms/{{roomId}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  roomId: 00000000-0000-0000-0000-000000000000
+}

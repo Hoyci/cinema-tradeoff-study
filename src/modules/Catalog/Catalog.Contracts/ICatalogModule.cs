@@ -4,4 +4,5 @@ namespace Catalog.Contracts;
 public interface ICatalogModule
 {
     Task<bool> RoomExistsAsync(Guid roomId, CancellationToken cancellationToken);
+    Task<ShowtimeContract?> GetShowtimeAsync(Guid showtimeId, CancellationToken cancellationToken);
 }

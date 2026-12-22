@@ -19,6 +19,21 @@ public sealed class SeatRepository(InventoryDbContext dbContext) : ISeatReposito
             .ToListAsync(cancellationToken);
     }
 
+    public async Task<List<Seat>> GetAvailableAsync(Guid roomId, Guid showtimeId, CancellationToken cancellationToken)
+    {
+        return await dbContext
+            .Seats.AsNoTracking()
+            .Where(seat => seat.DateDeleted == null
+                && seat.RoomId == roomId
+                && !dbContext.SeatReservations.Any(reservation =>
+                    reservation.SeatId == seat.Id
+                    && reservation.ShowtimeId == showtimeId
+                    && reservation.DateDeleted == null))
+            .OrderBy(seat => seat.Row)
+            .ThenBy(seat => seat.Number)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<Seat?> GetIdAsync(Guid id, CancellationToken cancellationToken)
     {
         return await dbContext

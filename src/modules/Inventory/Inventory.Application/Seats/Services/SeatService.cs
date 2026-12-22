@@ -45,4 +45,16 @@ public sealed class SeatService(ISeatRepository repository, ICatalogModule catal
 
         return CreateSeatsResponseDTO.From(createdSeats);
     }
+
+    public async Task<List<SeatResponseDTO>> GetAvailableSeatsAsync(Guid showtimeId, CancellationToken cancellationToken)
+    {
+        var showtime = await catalog.GetShowtimeAsync(showtimeId, cancellationToken)
+            ?? throw new NotFoundException("Showtime", showtimeId);
+
+        if (showtime.IsCancelled)
+            throw new BusinessRuleException("Showtime is cancelled.");
+
+        var seats = await repository.GetAvailableAsync(showtime.RoomId, showtime.Id, cancellationToken);
+        return seats.Select(SeatResponseDTO.From).ToList();
+    }
 }

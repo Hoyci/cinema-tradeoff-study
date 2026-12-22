@@ -12,6 +12,7 @@ namespace Catalog.Seed;
 public sealed class SeedStore(string connectionString)
 {
     private const string DeleteSql = """
+        DELETE FROM inventory.seat_reservations;
         DELETE FROM inventory.seats;
         DELETE FROM catalog.showtimes;
         DELETE FROM catalog.rooms;
