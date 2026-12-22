@@ -23,6 +23,39 @@ namespace Inventory.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Inventory.Domain.Reservations.SeatReservation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DateDeleted")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("DateUpdated")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("SeatId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("ShowtimeId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SeatId");
+
+                    b.HasIndex("ShowtimeId", "SeatId")
+                        .IsUnique()
+                        .HasDatabaseName("unique_reservation_per_showtime_seat")
+                        .HasFilter("\"DateDeleted\" IS NULL");
+
+                    b.ToTable("seat_reservations", "inventory");
+                });
+
             modelBuilder.Entity("Inventory.Domain.Seats.Seat", b =>
                 {
                     b.Property<Guid>("Id")
@@ -61,6 +94,15 @@ namespace Inventory.Infrastructure.Persistence.Migrations
                         .HasFilter("\"DateDeleted\" IS NULL");
 
                     b.ToTable("seats", "inventory");
+                });
+
+            modelBuilder.Entity("Inventory.Domain.Reservations.SeatReservation", b =>
+                {
+                    b.HasOne("Inventory.Domain.Seats.Seat", null)
+                        .WithMany()
+                        .HasForeignKey("SeatId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

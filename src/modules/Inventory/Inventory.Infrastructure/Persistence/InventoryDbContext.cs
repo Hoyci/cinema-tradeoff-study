@@ -1,3 +1,4 @@
+using Inventory.Domain.Reservations;
 using Inventory.Domain.Seats;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
     public const string Schema = "inventory";
 
     public DbSet<Seat> Seats => Set<Seat>();
+    public DbSet<SeatReservation> SeatReservations => Set<SeatReservation>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

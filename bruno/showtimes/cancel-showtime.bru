@@ -1,0 +1,15 @@
+meta {
+  name: Cancel Showtime
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/showtimes/{{showtimeId}}/cancel
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  showtimeId: 00000000-0000-0000-0000-000000000000
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Create Seats
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/seats
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "roomId": "00000000-0000-0000-0000-000000000000",
+    "seats": [
+      { "row": "A", "number": 1, "type": "STANDARD" },
+      { "row": "A", "number": 2, "type": "STANDARD" },
+      { "row": "A", "number": 3, "type": "WHEELCHAIR" }
+    ]
+  }
+}
+
+docs {
+  SeatType: STANDARD | WHEELCHAIR | COUPLE
+}

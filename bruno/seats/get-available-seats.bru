@@ -1,0 +1,15 @@
+meta {
+  name: Get Available Seats
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/showtimes/{{showtimeId}}/available-seats
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  showtimeId: d5347264-6999-41da-bc1f-4c81db0614e3
+}

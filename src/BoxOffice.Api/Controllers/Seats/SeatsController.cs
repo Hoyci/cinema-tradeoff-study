@@ -14,4 +14,11 @@ public sealed class SeatsController(ISeatService seatService) : ControllerBase
         var seats = await seatService.CreateManyAsync(dto, cancellationToken);
         return StatusCode(StatusCodes.Status201Created, seats);
     }
+
+    [HttpGet("/api/showtimes/{showtimeId:guid}/available-seats")]
+    public async Task<IActionResult> GetAvailableSeatsAsync(Guid showtimeId, CancellationToken cancellationToken)
+    {
+        var seats = await seatService.GetAvailableSeatsAsync(showtimeId, cancellationToken);
+        return Ok(seats);
+    }
 }

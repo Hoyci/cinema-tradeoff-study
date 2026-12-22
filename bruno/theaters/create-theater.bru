@@ -1,0 +1,18 @@
+meta {
+  name: Create Theater
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/theaters
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "Cinema Central",
+    "address": "Av. Principal, 100"
+  }
+}

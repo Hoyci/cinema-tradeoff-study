@@ -1,0 +1,21 @@
+meta {
+  name: List Showtimes By Movie
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/showtimes?movieId={{movieId}}&date={{date}}
+  body: none
+  auth: inherit
+}
+
+params:query {
+  movieId: {{movieId}}
+  date: {{date}}
+}
+
+vars:pre-request {
+  movieId: 00000000-0000-0000-0000-000000000000
+  date: 2026-12-22
+}

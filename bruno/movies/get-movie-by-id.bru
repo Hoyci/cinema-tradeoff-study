@@ -1,0 +1,15 @@
+meta {
+  name: Get Movie By Id
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/movies/{{movieId}}
+  body: none
+  auth: inherit
+}
+
+vars:pre-request {
+  movieId: 00000000-0000-0000-0000-000000000000
+}
