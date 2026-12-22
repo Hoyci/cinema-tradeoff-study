@@ -48,8 +48,10 @@ namespace Inventory.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("Type")
-                        .HasColumnType("integer");
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
 
                     b.HasKey("Id");
 
@@ -58,7 +60,7 @@ namespace Inventory.Infrastructure.Persistence.Migrations
                         .HasDatabaseName("unique_seat_per_room")
                         .HasFilter("\"DateDeleted\" IS NULL");
 
-                    b.ToTable("Seats", "inventory");
+                    b.ToTable("seats", "inventory");
                 });
 #pragma warning restore 612, 618
         }

@@ -8,7 +8,7 @@ namespace Inventory.Application.Seats.Services;
 
 public sealed class SeatService(ISeatRepository repository, ICatalogModule catalog) : ISeatService
 {
-    public async Task<CreatedSeatsResponseDTO> CreateManyAsync(
+    public async Task<CreateSeatsResponseDTO> CreateManyAsync(
         CreateSeatsRequestDTO dto,
         CancellationToken cancellationToken)
     {
@@ -43,16 +43,6 @@ public sealed class SeatService(ISeatRepository repository, ICatalogModule catal
 
         var createdSeats = await repository.CreateManyAsync(seats, cancellationToken);
 
-        return new CreatedSeatsResponseDTO
-        {
-            Data = createdSeats.Select(seat => new CreatedSeatDTO
-            {
-                Id = seat.Id,
-                RoomId = seat.RoomId,
-                Row = seat.Row,
-                Number = seat.Number,
-                Type = seat.Type
-            }).ToList()
-        };
+        return CreateSeatsResponseDTO.From(createdSeats);
     }
 }

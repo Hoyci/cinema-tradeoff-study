@@ -11,17 +11,19 @@ public sealed class RoomService(
     IRoomRepository repository,
     ITheaterRepository theaterRepository) : IRoomService
 {
-    public async Task<Room?> GetRoomByIdAsync(Guid id, CancellationToken cancellationToken)
+    public async Task<RoomResponseDTO?> GetRoomByIdAsync(Guid id, CancellationToken cancellationToken)
     {
-        return await repository.GetRoomByIdAsync(id, cancellationToken);
+        var room = await repository.GetRoomByIdAsync(id, cancellationToken);
+        return room is null ? null : RoomResponseDTO.From(room);
     }
 
-    public async Task<Room> CreateRoomAsync(CreateRoomDTO roomDto, CancellationToken cancellationToken)
+    public async Task<RoomResponseDTO> CreateRoomAsync(CreateRoomDTO roomDto, CancellationToken cancellationToken)
     {
         var theater = await theaterRepository.GetTheaterByIdAsync(roomDto.TheaterId, cancellationToken)
             ?? throw new NotFoundException(nameof(Theater), roomDto.TheaterId);
 
         var room = Room.Create(theater.Id, roomDto.Name, roomDto.Type);
-        return await repository.CreateRoomAsync(room, cancellationToken);
+        await repository.CreateRoomAsync(room, cancellationToken);
+        return RoomResponseDTO.From(room);
     }
 }

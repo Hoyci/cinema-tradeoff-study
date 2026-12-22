@@ -6,7 +6,7 @@ namespace Inventory.Domain.Seats;
 public class Seat : Entity
 {
     public Guid RoomId { get; private set; }
-    public string Row { get; private set; }
+    public string Row { get; private set; } = string.Empty;
     public int Number { get; private set; }
     public SeatType Type { get; private set; }
 

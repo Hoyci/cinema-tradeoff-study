@@ -1,10 +1,9 @@
 using Catalog.Application.Rooms.DTOs;
-using Catalog.Domain.Rooms;
 
 namespace Catalog.Application.Rooms.Interfaces;
 
 public interface IRoomService
 {
-    Task<Room?> GetRoomByIdAsync(Guid id, CancellationToken cancellationToken);
-    Task<Room> CreateRoomAsync(CreateRoomDTO roomDto, CancellationToken cancellationToken);
+    Task<RoomResponseDTO?> GetRoomByIdAsync(Guid id, CancellationToken cancellationToken);
+    Task<RoomResponseDTO> CreateRoomAsync(CreateRoomDTO roomDto, CancellationToken cancellationToken);
 }

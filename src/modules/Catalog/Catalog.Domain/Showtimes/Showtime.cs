@@ -28,9 +28,13 @@ public enum ShowtimeStatus
 
 public class Showtime : Entity
 {
+    /// <summary>Tempo reservado para limpar a sala depois do filme.</summary>
+    public static readonly TimeSpan CleaningTime = TimeSpan.FromMinutes(20);
+
     public Guid MovieId { get; private set; }
     public Guid RoomId { get; private set; }
     public DateTimeOffset StartsAt { get; private set; }
+    /// <summary>Quando a sala fica livre: fim do filme mais <see cref="CleaningTime"/>.</summary>
     public DateTimeOffset EndsAt { get; private set; }
     public ShowtimeFormat Format { get; private set; }
     public ShowtimeLanguage Language { get; private set; }
@@ -45,11 +49,16 @@ public class Showtime : Entity
         DateTimeOffset startsAt,
         ShowtimeFormat format,
         ShowtimeLanguage language,
-        Money basePrice)
+        Money basePrice,
+        TimeProvider timeProvider)
     {
         ArgumentNullException.ThrowIfNull(movie);
         ArgumentNullException.ThrowIfNull(room);
         ArgumentNullException.ThrowIfNull(basePrice);
+        ArgumentNullException.ThrowIfNull(timeProvider);
+
+        if (startsAt <= timeProvider.GetUtcNow())
+            throw new InvalidInputException("Showtime must start in the future.", nameof(startsAt));
 
         if (movie.IsDeleted)
             throw new BusinessRuleException("Movie is deleted.");
@@ -60,12 +69,15 @@ public class Showtime : Entity
         if (room.Status != RoomStatus.Active)
             throw new BusinessRuleException("Room is not active.");
 
+        // O PostgreSQL (timestamptz) só aceita gravar DateTimeOffset em UTC.
+        var startsAtUtc = startsAt.ToUniversalTime();
+
         return new Showtime
         {
             MovieId = movie.Id,
             RoomId = room.Id,
-            StartsAt = startsAt,
-            EndsAt = startsAt.AddMinutes(movie.DurationMinutes),
+            StartsAt = startsAtUtc,
+            EndsAt = startsAtUtc.AddMinutes(movie.DurationMinutes).Add(CleaningTime),
             Format = format,
             Language = language,
             BasePrice = basePrice,

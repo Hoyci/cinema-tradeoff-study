@@ -15,7 +15,7 @@ public sealed record SeedOptions(
 
         var connectionString = GetValue(args, "--connection")
             ?? Environment.GetEnvironmentVariable("CATALOG_CONNECTION_STRING")
-            ?? "Host=localhost;Port=5432;Database=postgres;Username=postgres;Password=postgres";
+            ?? "Host=localhost;Port=5432;Database=bilheteria;Username=postgres;Password=postgres";
 
         var datasetUrl = GetValue(args, "--dataset")
             ?? Environment.GetEnvironmentVariable("IMDB_DATASET_URL")

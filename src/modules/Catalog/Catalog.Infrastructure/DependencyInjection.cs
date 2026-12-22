@@ -16,6 +16,7 @@ using Catalog.Infrastructure.Theaters.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Catalog.Infrastructure;
 
@@ -28,6 +29,8 @@ public static class DependencyInjection
             throw new InvalidOperationException("Connection string 'Catalog' not found.");
 
         services.AddDbContext<CatalogDbContext>(options => options.UseCatalogDatabase(connectionString));
+
+        services.TryAddSingleton(TimeProvider.System);
 
         services.AddScoped<IMovieService, MovieService>();
         services.AddScoped<IMovieRepository, MovieRepository>();

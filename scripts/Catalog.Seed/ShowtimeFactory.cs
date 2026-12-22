@@ -78,6 +78,13 @@ public static class ShowtimeFactory
             startsAt,
             Formats[random.Next(Formats.Length)],
             Languages[random.Next(Languages.Length)],
-            new Money(amount, "BRL"));
+            new Money(amount, "BRL"),
+            new FixedTimeProvider(startsAt.AddDays(-1)));
+    }
+
+    // O seed também cria sessões passadas: finge que cada uma foi agendada na véspera.
+    private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
+    {
+        public override DateTimeOffset GetUtcNow() => now;
     }
 }

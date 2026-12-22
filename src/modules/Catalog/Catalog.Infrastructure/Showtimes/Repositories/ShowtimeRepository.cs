@@ -16,19 +16,28 @@ public sealed class ShowtimeRepository(CatalogDbContext dbContext) : IShowtimeRe
             .FirstOrDefaultAsync(showtime => showtime.Id == id && showtime.DateDeleted == null, cancellationToken);
     }
 
-    public async Task<List<Showtime>> GetByMovieIdAsync(Guid movieId, DateTime date, CancellationToken cancellationToken)
+    public async Task<List<Showtime>> GetByMovieIdAsync(Guid movieId, DateOnly date, CancellationToken cancellationToken)
     {
-        var start = DateTime.SpecifyKind(date.Date, DateTimeKind.Utc);
-        var end = start.AddDays(1);
+        var start = CinemaTimeZone.StartOfDay(date);
+        var end = CinemaTimeZone.StartOfDay(date.AddDays(1));
 
         return await dbContext.Showtimes
             .AsNoTracking()
             .Where(showtime => showtime.DateDeleted == null
                 && showtime.MovieId == movieId
-                && showtime.StartsAt >= new DateTimeOffset(start)
-                && showtime.StartsAt < new DateTimeOffset(end))
+                && showtime.StartsAt >= start
+                && showtime.StartsAt < end)
             .OrderBy(showtime => showtime.StartsAt)
             .ToListAsync(cancellationToken);
+    }
+
+    public async Task<bool> HasUnfinishedByMovieIdAsync(Guid movieId, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        return await dbContext.Showtimes
+            .AnyAsync(showtime => showtime.DateDeleted == null
+                && showtime.MovieId == movieId
+                && showtime.Status == ShowtimeStatus.Scheduled
+                && showtime.EndsAt > now, cancellationToken);
     }
 
     public async Task<Showtime> CreateAsync(Showtime showtime, CancellationToken cancellationToken)
