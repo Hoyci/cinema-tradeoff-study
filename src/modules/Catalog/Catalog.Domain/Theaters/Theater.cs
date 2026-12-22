@@ -1,3 +1,4 @@
+using Shared.Domain.Exceptions;
 using Shared.Domain.Models;
 
 namespace Catalog.Domain.Theaters;
@@ -12,7 +13,7 @@ public class Theater : Entity
     public static Theater Create(string name, string? address)
     {
         if (string.IsNullOrWhiteSpace(name))
-            throw new ArgumentException("Name is required.", nameof(name));
+            throw new InvalidInputException("Name is required.", nameof(name));
 
         return new Theater
         {

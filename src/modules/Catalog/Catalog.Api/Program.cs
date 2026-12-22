@@ -1,6 +1,7 @@
 using System.Text.Json.Serialization;
 using Catalog.Infrastructure;
 using Microsoft.AspNetCore.HttpLogging;
+using Shared.Api.ExceptionHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,8 @@ builder.Services.Configure<HostOptions>(options =>
 builder.Services.AddControllers(options => options.SuppressAsyncSuffixInActionNames = false)
     .AddJsonOptions(options =>
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
+builder.Services.AddAppExceptionHandling();
 builder.Services.AddHealthChecks();
 builder.Services.AddHttpLogging(options =>
 {
@@ -30,6 +33,7 @@ builder.Services.AddInfrastructure(builder.Configuration);
 var app = builder.Build();
 
 app.UseHttpLogging();
+app.UseExceptionHandler();
 app.MapHealthChecks("/health");
 app.MapControllers();
 

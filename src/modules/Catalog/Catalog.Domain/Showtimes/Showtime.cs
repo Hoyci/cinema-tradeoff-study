@@ -1,5 +1,6 @@
 using Catalog.Domain.Movies;
 using Catalog.Domain.Rooms;
+using Shared.Domain.Exceptions;
 using Shared.Domain.Models;
 
 namespace Catalog.Domain.Showtimes;
@@ -51,15 +52,15 @@ public class Showtime : Entity
         ArgumentNullException.ThrowIfNull(basePrice);
 
         if (movie.IsDeleted)
-            throw new InvalidOperationException("Movie is deleted.");
+            throw new BusinessRuleException("Movie is deleted.");
         if (room.IsDeleted)
-            throw new InvalidOperationException("Room is deleted.");
+            throw new BusinessRuleException("Room is deleted.");
         if (movie.Status != MovieStatus.Active)
-            throw new InvalidOperationException("Movie is not active.");
+            throw new BusinessRuleException("Movie is not active.");
         if (room.Status != RoomStatus.Active)
-            throw new InvalidOperationException("Room is not active.");
+            throw new BusinessRuleException("Room is not active.");
         if (room.Seats.Count == 0)
-            throw new InvalidOperationException("Room has no seats configured.");
+            throw new BusinessRuleException("Room has no seats configured.");
 
         return new Showtime
         {
